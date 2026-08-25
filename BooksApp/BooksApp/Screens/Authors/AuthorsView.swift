@@ -37,7 +37,10 @@ struct AuthorsView: View {
 
                 LazyVStack(spacing: 24) {
                     ForEach(filteredAuthors) { author in
-                        AuthorCardView(author: author, isListRow: true)
+                        NavigationLink(value: author) {
+                            AuthorCardView(author: author, isListRow: true)
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
                 .padding(.horizontal)

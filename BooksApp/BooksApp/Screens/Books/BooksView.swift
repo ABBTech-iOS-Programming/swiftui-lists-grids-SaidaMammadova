@@ -9,6 +9,8 @@ import SwiftUI
 
 struct BooksView: View {
 
+    @State private var selectedBook: Book?
+
     private let columns = [
         GridItem(.flexible(), spacing: 12),
         GridItem(.flexible(), spacing: 12)
@@ -19,7 +21,12 @@ struct BooksView: View {
             VStack(alignment: .leading, spacing: 16) {
                 LazyVGrid(columns: columns, spacing: 24) {
                     ForEach(Book.samples) { book in
-                        BookCardView(book: book)
+                        Button {
+                            selectedBook = book
+                        } label: {
+                            BookCardView(book: book, width: 170, imageHeight: 170)
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
                 .padding(.horizontal)
@@ -32,6 +39,9 @@ struct BooksView: View {
                     .font(.title3)
                     .fontWeight(.bold)
             }
+        }
+        .sheet(item: $selectedBook) { book in
+            BookDetailView(book: book)
         }
     }
 }
