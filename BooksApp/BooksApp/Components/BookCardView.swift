@@ -9,13 +9,16 @@ import SwiftUI
 
 struct BookCardView: View {
     let book: Book
+    var width: CGFloat? = 127
+    var imageHeight: CGFloat = 160
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Image(book.imageName)
                 .resizable()
                 .scaledToFill()
-                .frame(height: 160)
+                .frame(maxWidth: .infinity)
+                .frame(height: imageHeight)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
 
             Text(book.title)
@@ -28,7 +31,7 @@ struct BookCardView: View {
                 .fontWeight(.bold)
                 .foregroundStyle(Color.appPurple)
         }
-        .frame(width: 127)
+        .frame(width: width)
     }
 }
 
