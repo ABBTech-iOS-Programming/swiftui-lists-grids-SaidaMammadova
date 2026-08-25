@@ -28,15 +28,7 @@ struct VendorCardView: View {
                     .fontWeight(.semibold)
                     .lineLimit(1)
 
-                HStack(spacing: 1) {
-                    ForEach(0..<5, id: \.self) { index in
-                        Image(systemName: "star.fill")
-                            .foregroundStyle(
-                                index < vendor.rating
-                                    ? (.yellow) : (.black)
-                            )
-                    }
-                }
+                RatingStarsView(rating: vendor.rating, spacing: 1)
             }
         }
     }
