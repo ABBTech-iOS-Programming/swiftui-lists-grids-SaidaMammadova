@@ -7,9 +7,9 @@
 
 import SwiftUI
 
-struct SectionHeaderView: View {
+struct SectionHeaderView<Value: Hashable>: View {
     let title: String
-    var onSeeAll: (() -> Void)?
+    let value: Value
 
     var body: some View {
         HStack {
@@ -19,19 +19,18 @@ struct SectionHeaderView: View {
 
             Spacer()
 
-            Button {
-                onSeeAll?()
-            } label: {
+            NavigationLink(value: value) {
                 Text("See all")
                     .font(.headline)
                     .foregroundStyle(Color.appPurple)
             }
-
         }
         .padding(.horizontal)
     }
 }
 
 #Preview {
-    SectionHeaderView(title: "Top of Week")
+    NavigationStack {
+        SectionHeaderView(title: "Top of Week", value: Route.books)
+    }
 }

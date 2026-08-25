@@ -9,22 +9,20 @@ import SwiftUI
 
 struct HomeView: View {
 
-    @State private var showAuthors = false
-    @State private var showVendors = false
-    @State private var showBooks = false
+    @State private var selectedBook: Book?
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 offersSection
 
-                SectionHeaderView(title: "Top Of Week") { showBooks = true }
+                SectionHeaderView(title: "Top Of Week", value: Route.books)
                 booksSection
 
-                SectionHeaderView(title: "Best Vendors") { showVendors = true }
+                SectionHeaderView(title: "Best Vendors", value: Route.vendors)
                 vendorsSection
 
-                SectionHeaderView(title: "Authors") { showAuthors = true }
+                SectionHeaderView(title: "Authors", value: Route.authors)
                 authorsSection
             }
         }
@@ -36,9 +34,9 @@ struct HomeView: View {
                     .fontWeight(.bold)
             }
         }
-        .navigationDestination(isPresented: $showAuthors) { AuthorsView() }
-        .navigationDestination(isPresented: $showVendors) { VendorsView() }
-        .navigationDestination(isPresented: $showBooks) { BooksView() }
+        .sheet(item: $selectedBook) { book in
+            BookDetailView(book: book)
+        }
     }
 
     private var offersSection: some View {
@@ -48,7 +46,12 @@ struct HomeView: View {
     private var booksSection: some View {
         horizontalCarousel {
             ForEach(Book.samples) { book in
-                BookCardView(book: book)
+                Button {
+                    selectedBook = book
+                } label: {
+                    BookCardView(book: book)
+                }
+                .buttonStyle(.plain)
             }
         }
     }
@@ -64,7 +67,10 @@ struct HomeView: View {
     private var authorsSection: some View {
         horizontalCarousel {
             ForEach(Author.samples) { author in
-                AuthorCardView(author: author)
+                NavigationLink(value: author) {
+                    AuthorCardView(author: author)
+                }
+                .buttonStyle(.plain)
             }
         }
     }
